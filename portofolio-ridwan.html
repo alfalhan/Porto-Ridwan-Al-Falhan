@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridwan Al Falhan — Network &amp; IT Support Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eceff4;
+    --grid-line: rgba(27,42,74,0.07);
+    --surface:#ffffff;
+    --ink:#1b2a4a;
+    --ink-soft:#4b5a7a;
+    --ink-faint:#8894ac;
+    --accent:#d98e2b;
+    --accent-2:#2e9e8f;
+    --line:#c7d0de;
+    --radius: 10px;
+    --maxw: 920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important; transition:none !important;}
+  }
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+      var(--bg);
+    background-size:32px 32px, 32px 32px, 100% 100%;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; margin:0; color:var(--ink);}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* Nav */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(6px);
+    background:rgba(236,239,244,0.85);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:var(--maxw); margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between;}
+  .logo{font-family:'JetBrains Mono', monospace; font-weight:600; font-size:15px; letter-spacing:0.5px;}
+  .logo span{color:var(--accent);}
+  nav.links{display:flex; gap:22px; font-size:13px; font-family:'JetBrains Mono',monospace;}
+  nav.links a{text-decoration:none; color:var(--ink-soft); padding:4px 2px; border-bottom:2px solid transparent;}
+  nav.links a:hover, nav.links a:focus-visible{color:var(--ink); border-color:var(--accent); outline:none;}
+
+  /* Hero */
+  .hero{padding:76px 0 48px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--accent-2);
+    background:rgba(46,158,143,0.08); border:1px solid rgba(46,158,143,0.35);
+    padding:5px 10px; border-radius:20px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:"●"; color:var(--accent-2); font-size:9px;}
+  .hero h1{font-size:clamp(34px,6vw,58px); font-weight:700; letter-spacing:-1px; line-height:1.05;}
+  .hero .role{font-family:'JetBrains Mono', monospace; color:var(--ink-soft); font-size:clamp(14px,2.2vw,18px); margin-top:14px;}
+  .hero .role .cursor{display:inline-block; width:9px; height:1em; background:var(--accent); margin-left:4px; vertical-align:text-bottom; animation:blink 1s steps(2) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .statusbar{
+    margin-top:36px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  .statusbar .cell{background:var(--surface); padding:14px 16px;}
+  .statusbar .k{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.6px;}
+  .statusbar .v{font-size:14.5px; margin-top:4px; font-weight:600;}
+  .statusbar .v.up{color:var(--accent-2);}
+  @media (max-width:640px){.statusbar{grid-template-columns:repeat(2,1fr);}}
+
+  section{padding:64px 0;}
+  .sec-head{margin-bottom:34px;}
+  .sec-head .tag{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); text-transform:uppercase; letter-spacing:1px;}
+  .sec-head h2{font-size:clamp(24px,4vw,32px); margin-top:6px;}
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 26px;
+  }
+  .profile-card p{color:var(--ink-soft); font-size:15px; margin:0;}
+
+  /* Traceroute */
+  .trace-legend{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-faint); margin-bottom:22px; padding-bottom:12px; border-bottom:1px dashed var(--line);}
+  .hops{position:relative; padding-left:34px;}
+  .hops::before{content:""; position:absolute; left:11px; top:6px; bottom:6px; width:2px; background:repeating-linear-gradient(var(--line) 0 6px, transparent 6px 11px);}
+  .hop{position:relative; margin-bottom:26px; opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .hop.in{opacity:1; transform:translateY(0);}
+  .hop:last-child{margin-bottom:0;}
+  .hop-dot{position:absolute; left:-34px; top:22px; width:22px; height:22px; border-radius:50%; background:var(--surface); border:2px solid var(--accent); display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; color:var(--accent);}
+  .hop.current .hop-dot{background:var(--accent-2); border-color:var(--accent-2); color:#fff;}
+  .hop-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:6px;}
+  .hop-host{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--accent-2);}
+  .hop-rtt{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--ink-faint); background:var(--bg); border:1px solid var(--line); padding:2px 8px; border-radius:12px;}
+  .hop h3{font-size:17px; font-weight:600;}
+  .hop .place-date{font-size:13px; color:var(--ink-faint); margin-top:2px;}
+  .hop ul{margin:10px 0 0; padding-left:18px; color:var(--ink-soft); font-size:14px;}
+  .hop li{margin-bottom:4px;}
+
+  /* Skills */
+  .skill-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:760px){.skill-groups{grid-template-columns:1fr;}}
+  .skill-panel .panel-title{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.8px; color:var(--ink-faint); margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+  .skill-panel .panel-title::before{content:"▣"; color:var(--accent);}
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{font-size:13px; padding:6px 12px; border-radius:8px; background:var(--bg); border:1px solid var(--line); color:var(--ink);}
+
+  /* Education */
+  .edu-card{display:flex; gap:20px; align-items:flex-start;}
+  .edu-stamp{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-2); border:1px dashed var(--accent-2); border-radius:8px; padding:10px 12px; text-align:center; min-width:84px;}
+  .edu-stamp .yr{font-size:20px; font-weight:700; display:block; color:var(--ink);}
+
+  /* Contact / terminal */
+  .terminal{background:var(--ink); color:#e7ecf5; border-radius:var(--radius); overflow:hidden; border:1px solid var(--ink);}
+  .terminal .bar{display:flex; gap:6px; padding:10px 14px; background:#16223d;}
+  .terminal .dot{width:10px; height:10px; border-radius:50%;}
+  .terminal .body{padding:22px 24px; font-family:'JetBrains Mono',monospace; font-size:13.5px;}
+  .terminal .prompt{color:var(--accent-2);}
+  .terminal .line{margin-bottom:10px;}
+  .terminal a{color:#f2c879; text-decoration:none; border-bottom:1px solid rgba(242,200,121,0.4);}
+  .terminal a:hover, .terminal a:focus-visible{border-color:#f2c879; outline:none;}
+
+  footer{padding:34px 0 60px; text-align:center; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-faint);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo">RAF<span>_</span></div>
+    <nav class="links">
+      <a href="#profil">profil</a>
+      <a href="#pengalaman">pengalaman</a>
+      <a href="#skills">skills</a>
+      <a href="#kontak">kontak</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="eyebrow mono">status: terhubung</div>
+  <h1>Ridwan Al Falhan</h1>
+  <div class="role"><br>&gt; Network &amp; IT Support Engineer<span class="cursor"></span></div>
+
+  <div class="statusbar">
+    <div class="cell"><div class="k">Lokasi</div><div class="v">Bandung, ID</div></div>
+    <div class="cell"><div class="k">Pendidikan</div><div class="v">S1 Informatika</div></div>
+    <div class="cell"><div class="k">IPK</div><div class="v">3.42 / 4.00</div></div>
+    <div class="cell"><div class="k">Ketersediaan</div><div class="v up">Terbuka untuk kerja</div></div>
+  </div>
+</div>
+
+<section id="profil" class="wrap">
+  <div class="sec-head">
+    <div class="tag"></div>
+    <h2>Profil Profesional</h2>
+  </div>
+  <div class="card profile-card">
+    <p>Lulusan Informatika dari Institut Teknologi Nasional (ITENAS) Bandung dengan pengalaman lintas bidang teknologi informasi — mulai dari dukungan perangkat, jaringan, hingga layanan pelanggan berbasis tiket. Terbiasa bekerja dalam tim, bertanggung jawab atas setiap tugas yang diberikan, dan mengambil keputusan secara matang saat menyelesaikan kendala teknis.</p>
+  </div>
+</section>
+
+<section id="pengalaman" class="wrap">
+  <div class="sec-head">
+    <div class="tag"></div>
+    <h2>Pengalaman</h2>
+  </div>
+
+  <div class="trace-legend"></div>
+
+  <div class="hops">
+
+    <div class="hop">
+      <div class="hop-dot">01</div>
+      <div class="card">
+        <div class="hop-head">
+          <span class="hop-host"></span>
+          <span class="hop-rtt">durasi: 3 bulan</span>
+        </div>
+        <h3>IT Support — Magang Profesional</h3>
+        <div class="place-date">PT Telkom Gegerkalong · Bandung · Jul – Sep 2018</div>
+        <ul>
+          <li>Menangani dan menyelesaikan kendala laptop, printer, dan perangkat IT lain berdasarkan tiket pengguna.</li>
+          <li>Melakukan penggantian unit baru sesuai kebutuhan pengguna.</li>
+          <li>Menyusun dan mengarsipkan laporan penyelesaian tiket sebagai dokumentasi layanan.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hop">
+      <div class="hop-dot">02</div>
+      <div class="card">
+        <div class="hop-head">
+          <span class="hop-host"></span>
+          <span class="hop-rtt">durasi: 2 bulan</span>
+        </div>
+        <h3>Network Engineer — Magang Profesional</h3>
+        <div class="place-date">Kantor Pusat PT KAI · Bandung · Jul – Agu 2022</div>
+        <ul>
+          <li>Menangani gangguan jaringan di kantor pusat dan seluruh wilayah Divisi Regional Operasi (DAOP).</li>
+          <li>Instalasi dan konfigurasi access point baru untuk mendukung konektivitas.</li>
+          <li>Pemasangan dan penggantian router untuk menjaga kestabilan jaringan.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hop">
+      <div class="hop-dot">03</div>
+      <div class="card">
+        <div class="hop-head">
+          <span class="hop-host"></span>
+          <span class="hop-rtt">durasi: 5 bulan</span>
+        </div>
+        <h3>Asisten Laboratorium Jaringan Komputer</h3>
+        <div class="place-date">Institut Teknologi Nasional · Bandung · Feb – Jun 2023</div>
+        <ul>
+          <li>Mengajar konsep dan implementasi jaringan komputer kepada mahasiswa.</li>
+          <li>Membimbing perakitan kabel LAN sesuai standar teknis, serta praktik Linux (RedHat, Ubuntu) dan Mikrotik di VirtualBox.</li>
+          <li>Mengevaluasi dan menilai hasil praktikum mahasiswa.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hop current">
+      <div class="hop-dot">04</div>
+      <div class="card">
+        <div class="hop-head">
+          <span class="hop-host"></span>
+          <span class="hop-rtt">durasi: 6 bulan, berjalan</span>
+        </div>
+        <h3>Agent Web Service Officer (WSO)</h3>
+        <div class="place-date">Infomedia — Telkomsel · Bandung · Nov 2025 – Apr 2026</div>
+        <ul>
+          <li>Menganalisis dan menyelesaikan kendala pelanggan terkait Telkomsel, IndiHome, dan Orbit.</li>
+          <li>Melakukan troubleshooting awal untuk mengidentifikasi akar masalah.</li>
+          <li>Membuat dan mengelola tiket insiden serta memastikan update status secara berkala.</li>
+          <li>Melakukan eskalasi sesuai prosedur dan memastikan kepatuhan terhadap SOP &amp; SLA.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="pendidikan" class="wrap">
+  <div class="sec-head">
+    <div class="tag">Pendidikan</div>
+    <h2>Pendidikan</h2>
+  </div>
+  <div class="card edu-card">
+    <div class="edu-stamp"><span class="yr">2025</span>lulus</div>
+    <div>
+      <h3>Sarjana Informatika</h3>
+      <div class="place-date">Institut Teknologi Nasional (ITENAS) — Bandung, Jawa Barat</div>
+      <p style="color:var(--ink-soft); font-size:14px; margin-top:8px;">IPK akhir 3.42 / 4.00</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="sec-head">
+    <div class="tag">Skills</div>
+    <h2>Skills</h2>
+  </div>
+  <div class="skill-groups">
+    <div class="card skill-panel">
+      <div class="panel-title">Soft skills</div>
+      <div class="pill-row">
+        <span class="pill">Problem-solving</span>
+        <span class="pill">Analytical thinking</span>
+        <span class="pill">Teamwork</span>
+        <span class="pill">Planning</span>
+        <span class="pill">Multitasking</span>
+        <span class="pill">Coordination</span>
+        <span class="pill">Task prioritization</span>
+        <span class="pill">Collaboration</span>
+      </div>
+    </div>
+    <div class="card skill-panel">
+      <div class="panel-title">Jaringan &amp; sistem</div>
+      <div class="pill-row">
+        <span class="pill">Linux (RedHat, Ubuntu)</span>
+        <span class="pill">Mikrotik</span>
+        <span class="pill">VirtualBox</span>
+        <span class="pill">Access Point</span>
+        <span class="pill">Router</span>
+      </div>
+    </div>
+    <div class="card skill-panel">
+      <div class="panel-title">Software</div>
+      <div class="pill-row">
+        <span class="pill">Python</span>
+        <span class="pill">Microsoft Excel</span>
+        <span class="pill">Microsoft PowerPoint</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="wrap">
+  <div class="sec-head">
+    <div class="tag">Kontak</div>
+    <h2>Hubungi Saya</h2>
+  </div>
+  <div class="terminal">
+    <div class="bar">
+      <div class="dot" style="background:#ff5f57;"></div>
+      <div class="dot" style="background:#febc2e;"></div>
+      <div class="dot" style="background:#28c840;"></div>
+    </div>
+    <div class="body">
+      <div class="line"><span class="prompt">$</span> cat kontak.txt</div>
+      <div class="line">email  : <a href="mailto:ralfalhan06@gmail.com">ralfalhan06@gmail.com</a></div>
+      <div class="line">telepon: <a href="tel:+6282120828078">0821-2082-8078</a></div>
+      <div class="line">lokasi : Bandung, Jawa Barat, Indonesia</div>
+      <div class="line"><span class="prompt">$</span> _</div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Ridwan Al Falhan</footer>
+
+<script>
+  const hops = document.querySelectorAll('.hop');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.2});
+  hops.forEach(h=>io.observe(h));
+
+  // Fallback: if IntersectionObserver unsupported or reduced motion, show immediately
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hops.forEach(h=>h.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
